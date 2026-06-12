@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="layout/base :: head('请假审批')"></head>
+<body th:replace="layout/base :: layout('请假审批', ~{::section})">
+<section>
+    <div class="alert alert-info border-0 shadow-sm mb-3">
+        请假申请由人事专员（HR）或系统管理员审批，员工与部门经理不能审批（含自己的申请）。
+    </div>
+    <div class="card">
+        <table class="table mb-0">
+            <thead class="table-light">
+            <tr><th>员工ID</th><th>类型</th><th>时间</th><th>事由</th><th>操作</th></tr>
+            </thead>
+            <tbody>
+            <tr th:each="l : ${leaves}">
+                <td th:text="${l.empId}"></td>
+                <td th:text="${l.leaveType}"></td>
+                <td th:text="|${#temporals.format(l.startTime, 'MM-dd HH:mm')} ~ ${#temporals.format(l.endTime, 'MM-dd HH:mm')}|"></td>
+                <td th:text="${l.reason}"></td>
+                <td class="d-flex gap-1">
+                    <th:block th:if="${currentUser != null and l.empId == currentUser.id}">
+                        <span class="text-muted small align-self-center">本人申请，不可自批</span>
+                    </th:block>
+                    <th:block th:if="${currentUser == null or l.empId != currentUser.id}">
+                        <form th:action="@{/leave/approve/{id}(id=${l.id})}" method="post">
+                            <input type="hidden" name="approved" value="true">
+                            <button class="btn btn-sm btn-success">批准</button>
+                        </form>
+                        <form th:action="@{/leave/approve/{id}(id=${l.id})}" method="post">
+                            <input type="hidden" name="approved" value="false">
+                            <button class="btn btn-sm btn-danger">驳回</button>
+                        </form>
+                    </th:block>
+                </td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(leaves)}"><td colspan="5" class="text-center text-muted">暂无待审批申请</td></tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+</body>
+</html>

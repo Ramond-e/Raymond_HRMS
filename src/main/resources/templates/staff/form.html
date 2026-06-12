@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="layout/base :: head(${form.id != null ? '编辑员工' : '新建员工'})"></head>
+<body th:replace="layout/base :: layout(${form.id != null ? '编辑员工' : '新建员工'}, ~{::section})">
+<section>
+    <div class="row">
+        <div class="col-xl-8 col-lg-10">
+            <div class="card">
+                <div class="card-body">
+                    <form th:action="${form.id != null ? '/employees/' + form.id : '/employees'}" method="post" th:object="${form}">
+                        <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label">姓名</label>
+                        <input class="form-control" th:field="*{name}">
+                        <div class="text-danger small" th:errors="*{name}"></div>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">性别</label>
+                        <select class="form-select" th:field="*{gender}">
+                            <option value="M">男</option>
+                            <option value="F">女</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">邮箱</label>
+                        <input class="form-control" th:field="*{email}">
+                        <div class="text-danger small" th:errors="*{email}"></div>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">手机号</label>
+                        <input class="form-control" th:field="*{phoneNumber}">
+                        <div class="text-danger small" th:errors="*{phoneNumber}"></div>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">部门</label>
+                        <select class="form-select" th:field="*{depId}">
+                            <option th:each="d : ${departments}" th:value="${d.id}" th:text="${d.name}"></option>
+                        </select>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">员工级别</label>
+                        <select class="form-select" th:field="*{levelId}">
+                            <option th:each="l : ${levels}" th:value="${l.id}" th:text="|${l.levelName} (${l.baseSalary}元)|"></option>
+                        </select>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">入职日期</label>
+                        <input type="date" class="form-control" th:field="*{hireDate}">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">状态</label>
+                        <select class="form-select" th:field="*{status}">
+                            <option value="在职">在职</option>
+                            <option value="试用">试用</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">密码</label>
+                        <input type="password" class="form-control" th:field="*{password}" placeholder="留空则默认123456">
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label" for="roleIds">系统角色（决定登录后可见菜单与操作权限）</label>
+                        <select class="form-select role-select" id="roleIds" name="roleIds" multiple size="5">
+                            <option th:each="r : ${sysRoles}"
+                                    th:value="${r.id}"
+                                    th:selected="${form.roleIds != null and #lists.contains(form.roleIds, r.id)}"
+                                    th:text="|${r.roleName} (${r.roleCode})|">角色</option>
+                        </select>
+                        <p class="text-danger small mb-0 mt-2" th:if="${sysRoles == null or #lists.isEmpty(sysRoles)}">
+                            未加载到系统角色，请确认数据库 sys_role 表有数据并重启应用。
+                        </p>
+                        <div class="form-text">按住 Ctrl（Mac 用 Cmd）可多选。部门经理选 MANAGER；人事选 HR。至少保留 EMPLOYEE，保存时会自动补全。</div>
+                    </div>
+                        </div>
+                        <div class="mt-4">
+                            <button type="submit" class="btn btn-primary">保存</button>
+                            <a th:href="@{/employees}" class="btn btn-secondary">取消</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+</body>
+</html>

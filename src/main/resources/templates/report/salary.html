@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="layout/base :: head('工资报表')"></head>
+<body th:replace="layout/base :: layout('工资报表', ~{::section})">
+<section>
+    <div class="mb-3 print-hide">
+        <a th:href="@{/reports/employees}" class="btn btn-outline-primary btn-sm">员工报表</a>
+        <a th:href="@{/reports/attendance}" class="btn btn-outline-primary btn-sm">考勤报表</a>
+        <button onclick="window.print()" class="btn btn-secondary btn-sm">打印</button>
+    </div>
+    <div class="card">
+        <table class="table mb-0">
+            <thead class="table-light">
+            <tr><th>员工</th><th>月份</th><th>基本</th><th>奖金</th><th>扣款</th><th>实发</th><th>级别</th></tr>
+            </thead>
+            <tbody>
+            <tr th:each="row : ${data}">
+                <td th:text="${row.emp_name}"></td>
+                <td th:text="${row.salary_month}"></td>
+                <td th:text="${row.base_salary}"></td>
+                <td th:text="${row.bonus_total}"></td>
+                <td th:text="${row.penalty_total}"></td>
+                <td th:text="${row.actual_pay}"></td>
+                <td th:text="${row.level_name}"></td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="layout/base :: head('员工档案')"></head>
+<body th:replace="layout/base :: layout('员工档案', ~{::section})">
+<section>
+    <div class="d-flex justify-content-between mb-3">
+        <h4>员工档案列表</h4>
+        <a sec:authorize="hasAnyRole('HR','ADMIN')" th:href="@{/employees/new}" class="btn btn-primary">
+            <i class="bi bi-plus-lg"></i> 新建档案
+        </a>
+    </div>
+    <div class="card">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead class="table-light">
+                <tr>
+                    <th>编号</th><th>姓名</th><th>性别</th><th>部门</th><th>级别</th>
+                    <th>入职日期</th><th>状态</th><th>技能数</th><th>操作</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="e : ${employees}">
+                    <td th:text="${e.empId}">1</td>
+                    <td th:text="${e.empName}">名</td>
+                    <td th:text="${e.gender == 'M' ? '男' : '女'}">男</td>
+                    <td th:text="${e.depName}">部门</td>
+                    <td th:text="${e.levelName}">级别</td>
+                    <td th:text="${e.hireDate}">日期</td>
+                    <td><span class="badge bg-secondary" th:text="${e.status}">在职</span></td>
+                    <td th:text="${e.skillCount}">0</td>
+                    <td><a th:href="@{/employees/{id}(id=${e.empId})}" class="btn btn-sm btn-outline-primary">详情</a></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="layout/base :: head('工作台')"></head>
+<body th:replace="layout/base :: layout('工作台', ~{::section})">
+<section>
+    <div class="page-header mb-4">
+        <h4 class="page-title">欢迎回来，<span th:text="${currentUser.name}">同事</span></h4>
+        <p class="text-muted mb-0">雷蒙德公司人力资源管理系统 · 个人工作台</p>
+    </div>
+    <div class="row g-4 mb-4">
+        <div class="col-md-4">
+            <div class="card stat-card stat-card-gold">
+                <div class="card-body">
+                    <div class="stat-label">今日考勤</div>
+                    <div class="stat-value" th:if="${todayAttendance == null}">未签到</div>
+                    <div class="stat-value" th:if="${todayAttendance != null}" th:text="${todayAttendance.attendType}">正常</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4" sec:authorize="hasAnyRole('HR','ADMIN')">
+            <div class="card stat-card stat-card-navy">
+                <div class="card-body">
+                    <div class="stat-label">待审批请假</div>
+                    <div class="stat-value" th:text="${pendingLeaves}">0</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card stat-card stat-card-teal">
+                <div class="card-body">
+                    <div class="stat-label">当前岗位级别</div>
+                    <div class="stat-value small" th:text="${currentUser.status}">在职</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="card">
+        <div class="card-header bg-white fw-semibold">快捷操作</div>
+        <div class="card-body d-flex gap-2 flex-wrap">
+            <form th:action="@{/attendance/check-in}" method="post">
+                <button class="btn btn-raymond" type="submit"><i class="bi bi-box-arrow-in-right"></i> 上班签到</button>
+            </form>
+            <form th:action="@{/attendance/check-out}" method="post">
+                <button class="btn btn-outline-raymond" type="submit"><i class="bi bi-box-arrow-right"></i> 下班签离</button>
+            </form>
+            <a th:href="@{/leave}" class="btn btn-outline-secondary"><i class="bi bi-calendar-plus"></i> 提交请假</a>
+            <a th:href="@{/employees/{id}(id=${currentUser.id})}" class="btn btn-outline-secondary"><i class="bi bi-person-vcard"></i> 查看档案</a>
+        </div>
+    </div>
+</section>
+</body>
+</html>

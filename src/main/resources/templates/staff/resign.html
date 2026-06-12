@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="layout/base :: head('离职管理')"></head>
+<body th:replace="layout/base :: layout('离职管理', ~{::section})">
+<section>
+    <div class="card mb-4">
+        <div class="card-header">办理离职</div>
+        <div class="card-body">
+            <form th:action="@{/resign}" method="post" class="row g-3">
+                <div class="col-md-3">
+                    <label class="form-label">员工</label>
+                    <select name="empId" class="form-select">
+                        <option th:each="e : ${employees}" th:if="${e.status != '离职'}" th:value="${e.empId}" th:text="|${e.empName} (${e.empId})|"></option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">离职日期</label>
+                    <input type="date" name="resignDate" class="form-control" required>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">离职原因</label>
+                    <input name="reason" class="form-control" required>
+                </div>
+                <div class="col-md-2 d-flex align-items-end">
+                    <button class="btn btn-danger w-100">确认离职</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <div class="card">
+        <div class="card-header">离职历史（档案保留）</div>
+        <table class="table mb-0">
+            <thead><tr><th>员工ID</th><th>离职日期</th><th>原因</th><th>经办人</th></tr></thead>
+            <tbody>
+            <tr th:each="r : ${records}">
+                <td th:text="${r.empId}"></td>
+                <td th:text="${r.resignDate}"></td>
+                <td th:text="${r.resignReason}"></td>
+                <td th:text="${r.handlerId}"></td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+</body>
+</html>

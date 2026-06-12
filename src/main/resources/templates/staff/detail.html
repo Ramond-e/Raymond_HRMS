@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="layout/base :: head('员工详情')"></head>
+<body th:replace="layout/base :: layout('员工详情', ~{::section})">
+<section>
+    <div class="d-flex justify-content-between mb-3">
+        <h4 th:text="|${employee.name} 的档案|">详情</h4>
+        <a sec:authorize="hasAnyRole('HR','ADMIN')" th:href="@{/employees/{id}/edit(id=${employee.id})}" class="btn btn-outline-primary">编辑</a>
+    </div>
+    <div class="row g-4">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">基本信息</div>
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item">编号: <span th:text="${employee.id}"></span></li>
+                    <li class="list-group-item">邮箱: <span th:text="${employee.email}"></span></li>
+                    <li class="list-group-item">电话: <span th:text="${employee.phoneNumber}"></span></li>
+                    <li class="list-group-item">入职: <span th:text="${employee.hireDate}"></span></li>
+                    <li class="list-group-item">状态: <span th:text="${employee.status}"></span></li>
+                    <li class="list-group-item">系统角色:
+                        <span th:each="r, stat : ${empRoles}">
+                            <span class="badge bg-secondary" th:text="${r.roleName}"></span>
+                        </span>
+                        <span th:if="${#lists.isEmpty(empRoles)}" class="text-muted">未分配</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card mb-3">
+                <div class="card-header">技能情况</div>
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item" th:each="s : ${skills}">
+                        <span th:text="${s.skill?.skillName ?: '技能'}"></span>
+                        - <span th:text="${s.proficiency}"></span>
+                    </li>
+                    <li class="list-group-item text-muted" th:if="${#lists.isEmpty(skills)}">暂无技能记录</li>
+                </ul>
+                <div class="card-footer" sec:authorize="hasAnyRole('HR','ADMIN')">
+                    <form th:action="@{/employees/{id}/skills(id=${employee.id})}" method="post" class="row g-2">
+                        <div class="col"><select name="skillId" class="form-select form-select-sm">
+                            <option th:each="sk : ${allSkills}" th:value="${sk.id}" th:text="${sk.skillName}"></option>
+                        </select></div>
+                        <div class="col"><input name="proficiency" class="form-control form-control-sm" placeholder="熟练程度" value="一般"></div>
+                        <div class="col-auto"><button class="btn btn-sm btn-primary">添加</button></div>
+                    </form>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-header">培训记录</div>
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item" th:each="t : ${trainings}">
+                        <span th:text="${t.training?.trainingName ?: '培训'}"></span>
+                        - <span th:text="${t.result}"></span>
+                    </li>
+                    <li class="list-group-item text-muted" th:if="${#lists.isEmpty(trainings)}">暂无培训记录</li>
+                </ul>
+                <div class="card-footer" sec:authorize="hasAnyRole('HR','ADMIN')">
+                    <form th:action="@{/employees/{id}/trainings(id=${employee.id})}" method="post" class="row g-2">
+                        <div class="col"><select name="trainingId" class="form-select form-select-sm">
+                            <option th:each="tr : ${allTrainings}" th:value="${tr.id}" th:text="${tr.trainingName}"></option>
+                        </select></div>
+                        <div class="col"><input name="result" class="form-control form-control-sm" value="合格"></div>
+                        <div class="col-auto"><button class="btn btn-sm btn-primary">添加</button></div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+</body>
+</html>

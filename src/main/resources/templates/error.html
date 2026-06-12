@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="layout/base :: head('错误')"></head>
+<body th:replace="layout/base :: layout('系统错误', ~{::section})">
+<section>
+    <div class="alert alert-danger" th:text="${error}">发生错误</div>
+    <a th:href="@{/}" class="btn btn-primary">返回首页</a>
+</section>
+</body>
+</html>

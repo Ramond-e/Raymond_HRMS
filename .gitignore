@@ -1,0 +1,38 @@
+# Maven
+/target/
+!.mvn/wrapper/maven-wrapper.jar
+
+# IDE
+.idea/
+*.iml
+.project
+.classpath
+.settings/
+.metadata/
+out/
+gen/
+classes/
+
+# Compiled / temp files
+*.class
+*.jar
+*.war
+*.log
+
+# Local / debug artifacts
+cookies.txt
+form_page.html
+test_home.html
+application-local.properties
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Cursor / editor local state
+.cursor/
+
+# Secrets (do not commit)
+.env
+*.env.local
